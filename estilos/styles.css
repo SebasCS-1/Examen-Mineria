@@ -1,0 +1,1527 @@
+/* ============================================================
+   INFORME FINAL - MINERÍA DE DATOS I
+   Colegio Universitario de Cartago
+   Grupo 4 - Series de tiempo
+   Metodología CRISP-DM
+   Archivo: styles.css
+   ============================================================ */
+
+
+/* ============================================================
+   1. VARIABLES DE DISEÑO
+   ============================================================ */
+
+:root {
+    --azul-oscuro: #17365d;
+    --azul-principal: #1f4e79;
+    --azul-secundario: #315f91;
+    --azul-claro: #eaf1f8;
+
+    --blanco: #ffffff;
+    --fondo: #f1f5f9;
+    --texto: #243447;
+    --texto-secundario: #64748b;
+    --borde: #dce4ed;
+
+    --verde: #3a8f6b;
+    --naranja: #e07b39;
+    --rojo: #c0392b;
+
+    --radio: 10px;
+    --ancho-indice: 310px;
+
+    --sombra: 0 3px 12px rgba(23, 54, 93, 0.07);
+}
+
+
+/* ============================================================
+   2. CONFIGURACIÓN GENERAL
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: var(--fondo) !important;
+    color: var(--texto);
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--azul-oscuro);
+    line-height: 1.4;
+}
+
+p {
+    margin: 12px 0;
+}
+
+a {
+    color: var(--azul-principal);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--azul-secundario);
+}
+
+strong {
+    font-weight: 600;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ============================================================
+   3. PORTADA INSTITUCIONAL
+   ============================================================ */
+
+.portada {
+    background: linear-gradient(
+        125deg,
+        #102640,
+        #1f4e79,
+        #315f91
+    );
+
+    color: var(--blanco);
+
+    padding: 55px 7%;
+    border-bottom: 5px solid #5b9bd5;
+}
+
+.portada-institucion {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.portada-carrera {
+    color: #cbdced;
+    font-size: 15px;
+    margin-top: 4px;
+}
+
+.portada h1 {
+    color: var(--blanco) !important;
+
+    font-size: clamp(27px, 3.5vw, 44px);
+    font-weight: 700;
+
+    max-width: 950px;
+    margin: 30px 0 12px;
+}
+
+.portada-subtitulo {
+    color: #d5e3f3;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+
+/* ============================================================
+   4. ETIQUETAS DE LA PORTADA
+   ============================================================ */
+
+.portada-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 30px;
+}
+
+.portada-etiquetas span {
+    padding: 6px 13px;
+
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+
+    border-radius: 5px;
+
+    color: var(--blanco);
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   5. INFORMACIÓN ACADÉMICA
+   ============================================================ */
+
+.portada-informacion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+
+    max-width: 1150px;
+}
+
+.portada-integrantes,
+.portada-academica {
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radio);
+
+    padding: 22px;
+    min-width: 0;
+}
+
+.portada-informacion h2 {
+    color: var(--blanco) !important;
+    font-size: 17px;
+
+    margin-top: 0;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.portada-integrantes ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.portada-integrantes li {
+    padding: 3px 0;
+}
+
+.portada-academica p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   6. DISTRIBUCIÓN PRINCIPAL DEL INFORME
+   ============================================================ */
+
+.informe-contenedor {
+    display: grid;
+
+    grid-template-columns:
+        var(--ancho-indice) minmax(0, 1fr);
+
+    align-items: start;
+    gap: 25px;
+
+    width: 100%;
+    max-width: 1900px;
+
+    margin: 0 auto;
+    padding: 25px;
+}
+
+.informe-panel {
+    min-width: 0;
+    width: 100%;
+}
+
+.contenido-principal {
+    min-width: 0;
+    width: 100%;
+}
+
+.informe-contenedor.indice-oculto {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.indice-oculto .indice-lateral {
+    display: none;
+}
+
+
+/* ============================================================
+   7. ÍNDICE LATERAL
+   ============================================================ */
+
+.indice-lateral {
+    position: sticky;
+    top: 20px;
+
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+
+    background: var(--blanco);
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    box-shadow: var(--sombra);
+
+    padding: 18px;
+}
+
+.indice-titulo {
+    font-size: 17px;
+
+    margin: 0 0 15px;
+    padding-bottom: 12px;
+
+    color: var(--azul-oscuro);
+
+    border-bottom: 2px solid var(--azul-principal);
+}
+
+.indice-lateral nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+/* ============================================================
+   8. FASES DEL ÍNDICE
+   ============================================================ */
+
+.indice-fase {
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+
+    background: var(--blanco);
+}
+
+.indice-fase > summary {
+    padding: 11px 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--azul-oscuro);
+    cursor: pointer;
+}
+
+.indice-fase > summary:hover {
+    background: var(--azul-claro);
+}
+
+.indice-fase[open] > summary {
+    background: var(--azul-claro);
+    border-bottom: 1px solid var(--borde);
+}
+
+.indice-fase > a {
+    display: block;
+
+    padding: 8px 12px;
+
+    font-size: 12px;
+    color: var(--azul-principal);
+}
+
+
+/* ============================================================
+   9. APARTADOS Y SUBAPARTADOS DEL ÍNDICE
+   ============================================================ */
+
+.indice-subgrupo {
+    margin: 5px 8px;
+
+    border-left: 2px solid #cbd9e8;
+}
+
+.indice-subgrupo > summary {
+    cursor: pointer;
+
+    padding: 7px 9px;
+
+    color: var(--azul-oscuro);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.indice-subgrupo > a {
+    display: block;
+
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+.indice-enlace {
+    display: block;
+
+    font-size: 12px;
+    padding: 8px 12px;
+
+    color: var(--texto);
+    line-height: 1.5;
+
+    border-radius: 4px;
+}
+
+.indice-lateral a:hover {
+    background: var(--azul-claro);
+    color: var(--azul-principal);
+}
+
+.indice-lateral a.activo {
+    background: var(--azul-principal);
+    color: var(--blanco);
+}
+
+
+/* ============================================================
+   10. BARRA DE HERRAMIENTAS
+   ============================================================ */
+
+.barra-controles {
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    background: var(--blanco);
+
+    padding: 14px;
+    margin-bottom: 22px;
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    box-shadow: var(--sombra);
+}
+
+.barra-controles button {
+    background: var(--blanco);
+    color: var(--azul-principal);
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    padding: 9px 13px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+.barra-controles button:hover {
+    background: var(--azul-principal);
+    color: var(--blanco);
+
+    border-color: var(--azul-principal);
+}
+
+.barra-controles button:active {
+    transform: translateY(1px);
+}
+
+
+/* ============================================================
+   11. INTRODUCCIÓN DEL DOCUMENTO
+   ============================================================ */
+
+.introduccion {
+    background: var(--blanco);
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    padding: 25px;
+    margin-bottom: 25px;
+
+    box-shadow: var(--sombra);
+}
+
+.introduccion:empty {
+    display: none;
+}
+
+.introduccion h1 {
+    font-size: 27px;
+}
+
+.introduccion h2 {
+    font-size: 22px;
+}
+
+
+/* ============================================================
+   12. FASES PRINCIPALES CRISP-DM
+   ============================================================ */
+
+.fase {
+    width: 100%;
+
+    background: var(--blanco);
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    box-shadow: var(--sombra);
+
+    margin-bottom: 22px;
+    overflow: hidden;
+
+    scroll-margin-top: 100px;
+}
+
+.fase-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: var(--azul-principal);
+    color: var(--blanco);
+
+    padding: 20px 24px;
+
+    font-size: 19px;
+    font-weight: 600;
+
+    cursor: pointer;
+    list-style: none;
+
+    transition: background 0.2s;
+}
+
+.fase-titulo:hover {
+    background: var(--azul-oscuro);
+}
+
+.fase-contenido {
+    padding: 24px;
+    min-width: 0;
+}
+
+
+/* ============================================================
+   13. INDICADORES DE APERTURA Y CIERRE
+   ============================================================ */
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary {
+    list-style: none;
+}
+
+summary::before {
+    content: "\25B8";
+
+    display: inline-block;
+
+    margin-right: 8px;
+    font-size: 14px;
+
+    transition: transform 0.2s;
+}
+
+details[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+summary:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #5b9bd5;
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   14. APARTADOS DESPLEGABLES
+   ============================================================ */
+
+.apartado {
+    background: var(--blanco);
+
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+
+    margin: 16px 0;
+
+    min-width: 0;
+
+    scroll-margin-top: 100px;
+}
+
+.apartado-titulo {
+    display: flex;
+    align-items: center;
+
+    background: #edf3f9;
+
+    color: var(--azul-oscuro);
+
+    padding: 14px 17px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.apartado-titulo:hover {
+    background: #dce8f4;
+}
+
+.apartado[open] > .apartado-titulo {
+    border-bottom: 1px solid var(--borde);
+
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.apartado-contenido {
+    padding: 19px;
+    min-width: 0;
+}
+
+
+/* ============================================================
+   15. SUBAPARTADOS ANIDADOS
+   ============================================================ */
+
+.apartado .apartado {
+    border-left: 3px solid #8baac9;
+    box-shadow: none;
+}
+
+.apartado .apartado .apartado-titulo {
+    background: #f5f8fc;
+    font-size: 14px;
+}
+
+.apartado .apartado .apartado-contenido {
+    padding: 15px;
+}
+
+
+/* ============================================================
+   16. TEXTO MARKDOWN E INTERPRETACIONES
+   ============================================================ */
+
+.contenido-principal p,
+.contenido-principal li {
+    color: var(--texto);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.contenido-principal ul,
+.contenido-principal ol {
+    padding-left: 25px;
+}
+
+.contenido-principal li {
+    margin-bottom: 7px;
+}
+
+.contenido-principal h2 {
+    font-size: 23px;
+    margin-top: 25px;
+}
+
+.contenido-principal h3 {
+    font-size: 19px;
+    margin-top: 22px;
+}
+
+.contenido-principal h4 {
+    font-size: 16px;
+}
+
+.contenido-principal blockquote {
+    margin: 18px 0;
+    padding: 14px 18px;
+
+    background: var(--azul-claro);
+    border-left: 4px solid var(--azul-principal);
+    border-radius: 4px;
+}
+
+
+/* ============================================================
+   17. CELDAS ORIGINALES DE JUPYTER
+   ============================================================ */
+
+.jp-Cell {
+    margin: 18px 0 !important;
+    padding: 0 !important;
+
+    min-width: 0;
+    max-width: 100%;
+}
+
+.jp-InputArea,
+.jp-OutputArea,
+.jp-Cell-inputWrapper,
+.jp-Cell-outputWrapper {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.jp-InputPrompt,
+.jp-OutputPrompt,
+.jp-Collapser {
+    display: none !important;
+}
+
+.jp-InputArea-editor {
+    min-width: 0 !important;
+
+    border: none !important;
+    background: transparent !important;
+}
+
+
+/* ============================================================
+   18. BLOQUES DE CÓDIGO PYTHON
+   ============================================================ */
+
+.jp-CodeCell .jp-Cell-inputWrapper {
+    position: relative;
+
+    background: #182433;
+
+    border: 1px solid #2c3b4e;
+    border-radius: 7px;
+
+    margin-bottom: 15px;
+    padding: 0;
+
+    overflow: hidden;
+}
+
+.jp-CodeCell .jp-Cell-inputWrapper::before {
+    content: "Python";
+
+    display: block;
+
+    background: #24364b;
+    color: #cbd5e1;
+
+    padding: 7px 15px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+}
+
+.jp-CodeCell .highlight {
+    background: #182433 !important;
+    color: #e2e8f0 !important;
+
+    padding: 16px;
+    overflow-x: auto;
+}
+
+.jp-CodeCell .highlight pre {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.7;
+
+    white-space: pre;
+}
+
+
+/* ============================================================
+   19. RESALTADO DE SINTAXIS PYTHON
+   ============================================================ */
+
+/* Comentarios */
+
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .ch {
+    color: #91a7bc !important;
+    font-style: italic;
+}
+
+/* Palabras reservadas */
+
+.highlight .k,
+.highlight .kn,
+.highlight .kd,
+.highlight .kc,
+.highlight .kr {
+    color: #c4a7f5 !important;
+}
+
+/* Cadenas de texto */
+
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sa,
+.highlight .sd,
+.highlight .si {
+    color: #a8d8a5 !important;
+}
+
+/* Valores numéricos */
+
+.highlight .m,
+.highlight .mi,
+.highlight .mf {
+    color: #f2bd81 !important;
+}
+
+/* Funciones */
+
+.highlight .nf,
+.highlight .nb {
+    color: #82c7ef !important;
+}
+
+/* Variables y operadores */
+
+.highlight .n,
+.highlight .na,
+.highlight .o,
+.highlight .p,
+.highlight .w {
+    color: #e2e8f0 !important;
+}
+
+
+/* ============================================================
+   20. CÓDIGO DENTRO DEL TEXTO
+   ============================================================ */
+
+p code,
+li code,
+td code,
+th code {
+    background: #edf2f7;
+
+    color: #1f4e79;
+
+    padding: 2px 6px;
+    border-radius: 4px;
+
+    font-family: Consolas, monospace;
+    font-size: 0.9em;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   21. MOSTRAR Y OCULTAR EL CÓDIGO
+   ============================================================ */
+
+body.codigo-oculto .jp-CodeCell .jp-Cell-inputWrapper {
+    display: none !important;
+}
+
+/* Los resultados permanecen visibles */
+
+
+/* ============================================================
+   22. RESULTADOS DE EJECUCIÓN
+   ============================================================ */
+
+.jp-OutputArea {
+    background: var(--blanco);
+
+    border: 1px solid var(--borde);
+    border-radius: 7px;
+
+    padding: 12px !important;
+
+    overflow-x: auto;
+}
+
+.jp-OutputArea-output {
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    padding: 8px 0 !important;
+}
+
+.jp-OutputArea pre {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: var(--texto);
+
+    overflow-x: auto;
+}
+
+
+/* ============================================================
+   23. TABLAS Y DATAFRAMES
+   ============================================================ */
+
+table,
+table.dataframe,
+.jp-RenderedHTMLCommon table {
+    border-collapse: collapse !important;
+
+    width: 100%;
+
+    margin: 20px 0 !important;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px !important;
+
+    color: var(--texto);
+
+    border: 1px solid var(--borde);
+}
+
+table thead th {
+    background: var(--azul-principal) !important;
+    color: var(--blanco) !important;
+
+    font-weight: 600;
+}
+
+table th,
+table td {
+    padding: 10px 12px !important;
+
+    border: 1px solid var(--borde) !important;
+
+    vertical-align: middle;
+}
+
+table tbody th {
+    background: #edf3f9 !important;
+    color: var(--azul-oscuro);
+}
+
+table tbody tr:nth-child(even) {
+    background: #f5f8fc;
+}
+
+table tbody tr:nth-child(odd) {
+    background: var(--blanco);
+}
+
+table tbody tr:hover {
+    background: #e7eff8;
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* ============================================================
+   24. GRÁFICAS E IMÁGENES
+   ============================================================ */
+
+.contenido-principal img {
+    display: block;
+
+    max-width: 100%;
+    height: auto;
+
+    margin: 20px auto;
+
+    background: var(--blanco);
+
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+.jp-RenderedImage {
+    text-align: center;
+}
+
+.jp-RenderedImage img {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+
+/* ============================================================
+   25. ENLACES AUTOMÁTICOS DE JUPYTER
+   ============================================================ */
+
+.anchor-link {
+    display: none !important;
+}
+
+
+/* ============================================================
+   26. PIE DE PÁGINA
+   ============================================================ */
+
+.pie-pagina {
+    background: var(--azul-oscuro);
+    color: #dbe7f3;
+
+    border-radius: var(--radio);
+
+    padding: 25px;
+    margin-top: 30px;
+
+    text-align: center;
+    font-size: 13px;
+}
+
+.pie-pagina p {
+    margin: 4px 0;
+}
+
+.pie-pagina p:first-child {
+    color: var(--blanco);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+
+/* ============================================================
+   27. BARRA DE DESPLAZAMIENTO
+   ============================================================ */
+
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #edf2f7;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #a7b9cc;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #7894b1;
+}
+
+
+/* ============================================================
+   28. DISEÑO ADAPTABLE - TABLET
+   ============================================================ */
+
+@media screen and (max-width: 1100px) {
+
+    :root {
+        --ancho-indice: 260px;
+    }
+
+    .informe-contenedor {
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .fase-contenido {
+        padding: 18px;
+    }
+
+    .apartado-contenido {
+        padding: 15px;
+    }
+
+    .portada {
+        padding: 35px;
+    }
+}
+
+
+/* ============================================================
+   29. DISEÑO ADAPTABLE - DISPOSITIVOS MÓVILES
+   ============================================================ */
+
+@media screen and (max-width: 800px) {
+
+    .informe-contenedor {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 12px;
+    }
+
+    .indice-lateral {
+        position: static;
+        max-height: 400px;
+    }
+
+    .portada {
+        padding: 30px 20px;
+    }
+
+    .portada h1 {
+        font-size: 28px;
+    }
+
+    .portada-institucion {
+        font-size: 15px;
+    }
+
+    .portada-informacion {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-controles {
+        top: 0;
+        padding: 10px;
+    }
+
+    .barra-controles button {
+        font-size: 12px;
+        padding: 7px 10px;
+    }
+
+    .fase-titulo {
+        font-size: 16px;
+        padding: 16px;
+    }
+
+    .fase-contenido {
+        padding: 12px;
+    }
+
+    .apartado-titulo {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .apartado-contenido {
+        padding: 12px;
+    }
+
+    .introduccion {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 12px !important;
+    }
+}
+
+
+/* ============================================================
+   30. ACCESIBILIDAD
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+
+/* ============================================================
+   31. CONFIGURACIÓN DE IMPRESIÓN
+   ============================================================ */
+
+@media print {
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .indice-lateral,
+    .barra-controles {
+        display: none !important;
+    }
+
+    .informe-contenedor {
+        display: block;
+        padding: 0;
+    }
+
+    .fase,
+    .apartado,
+    .introduccion {
+        box-shadow: none;
+    }
+
+    .portada {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .fase-titulo,
+    table thead th {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    img {
+        break-inside: avoid;
+    }
+
+    body.codigo-oculto .jp-CodeCell .jp-Cell-inputWrapper {
+        display: block !important;
+    }
+}
+
+/* ============================================================
+   32. PORTADA COMPACTA Y EQUIPO DE INVESTIGACIÓN
+   ============================================================ */
+
+
+/* 32.1 Distribución y alineación general */
+
+.portada {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+
+.portada-interior {
+    width: 100%;
+    max-width: 1900px;
+    margin: 0 auto;
+    padding: 24px 25px;
+}
+
+.portada-institucion {
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.portada-carrera {
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+
+/* 32.2 Título y subtítulo */
+
+.portada h1 {
+    width: 100%;
+    max-width: none;
+
+    font-size: clamp(24px, 2.3vw, 36px);
+    line-height: 1.3;
+
+    margin: 18px 0 6px;
+}
+
+.portada-subtitulo {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.portada-etiquetas {
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.portada-etiquetas span {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+
+/* 32.3 Título del equipo */
+
+.equipo-titulo {
+    color: #ffffff !important;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    margin: 0 0 10px;
+}
+
+
+/* 32.4 Cuadrícula de estudiantes y repositorio */
+
+.equipo-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+    width: 100%;
+}
+
+
+/* 32.5 Tarjetas individuales */
+
+.equipo-tarjeta {
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+
+    padding: 12px 16px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 7px;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.equipo-tarjeta:hover {
+    background: rgba(255, 255, 255, 0.11);
+
+    border-color: rgba(255, 255, 255, 0.30);
+}
+
+.equipo-nombre {
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.equipo-usuario {
+    color: #b8cde0;
+
+    font-size: 12px;
+
+    margin-top: 2px;
+    margin-bottom: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 32.6 Iconos de GitHub */
+
+.github-icono {
+    display: inline-block;
+
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    vertical-align: middle;
+}
+
+
+/* 32.7 Botones de GitHub */
+
+.github-perfil,
+.github-repositorio {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 6px 13px;
+
+    margin-top: auto;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none !important;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        color 0.2s;
+}
+
+
+/* Botones de los estudiantes */
+
+.github-perfil {
+    color: #ffffff !important;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.github-perfil:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+
+    color: #17365d !important;
+}
+
+
+/* 32.8 Tarjeta del repositorio */
+
+.equipo-repositorio {
+    background: rgba(91, 155, 213, 0.12);
+
+    border-color: rgba(91, 155, 213, 0.55);
+}
+
+.github-repositorio {
+    background: #ffffff;
+    color: #17365d !important;
+
+    border: 1px solid #ffffff;
+}
+
+.github-repositorio:hover {
+    background: #dbe8f5;
+    border-color: #dbe8f5;
+
+    color: #17365d !important;
+}
+
+
+/* 32.9 Información académica horizontal */
+
+.academico-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    column-gap: 24px;
+    row-gap: 12px;
+
+    width: 100%;
+
+    margin-top: 18px;
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.dato-academico {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+
+    min-width: 0;
+}
+
+.dato-academico span {
+    color: #b8cde0;
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.dato-academico strong {
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 32.10 Adaptación a pantallas medianas */
+
+@media screen and (max-width: 1100px) {
+
+    .portada-interior {
+        padding: 20px 15px;
+    }
+
+    .equipo-grid {
+        gap: 9px;
+    }
+
+    .equipo-tarjeta {
+        padding: 10px 12px;
+    }
+
+    .equipo-nombre {
+        font-size: 13px;
+    }
+
+    .academico-grid {
+        column-gap: 15px;
+    }
+
+}
+
+
+/* 32.11 Adaptación a tablets */
+
+@media screen and (max-width: 800px) {
+
+    .portada-interior {
+        padding: 18px 12px;
+    }
+
+    .equipo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .academico-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portada h1 {
+        font-size: 25px;
+    }
+
+    .portada-institucion {
+        font-size: 14px;
+    }
+
+}
+
+
+/* 32.12 Adaptación a celulares */
+
+@media screen and (max-width: 480px) {
+
+    .equipo-grid,
+    .academico-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portada h1 {
+        font-size: 22px;
+    }
+
+    .equipo-tarjeta {
+        padding: 12px;
+    }
+
+}
+/* ============================================================
+   FIN DEL ARCHIVO CSS
+   ============================================================ */
