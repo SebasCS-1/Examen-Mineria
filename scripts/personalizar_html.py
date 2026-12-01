@@ -634,7 +634,7 @@ def crear_portada(soup):
     html = f"""
         <div class="portada-interior">
             <div class="portada-institucion">Colegio Universitario de Cartago</div>
-            <div class="portada-carrera">Tecnologías de Información – Big Data</div>
+            <div class="portada-carrera">Big Data</div>
             <h1>{TITULO}</h1>
             <p class="portada-subtitulo">Aplicación de la metodología CRISP-DM</p>
             <div class="portada-etiquetas">
