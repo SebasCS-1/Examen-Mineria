@@ -25,7 +25,7 @@ HTML_ORIGINAL = (
     "ExamenFinal_MD_BD-152_IIIC2026.html"
 )
 
-HTML_FINAL = CARPETA_ENTREGABLES / "Informe_Final.html"
+HTML_FINAL = CARPETA_ENTREGABLES / "grupo4_analisis_final.html"
 
 ARCHIVO_CSS = CARPETA_ESTILOS / "styles.css"
 ARCHIVO_JS = CARPETA_ESTILOS / "scripts.js"
